@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <title>Yemek Sipariş Uygulamaları | Anket</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="./"><span class="brand-mark">Y</span><span>Yemeğin<br>kararını ver.</span></a><a class="admin-link" href="admin.html">Yönetici girişi <span aria-hidden="true">↗</span></a></header>
+  <main class="survey-shell">
+    <section class="intro">
+      <p class="eyebrow">KISA ANKET · 5–7 DAKİKA</p>
+      <h1>Yemek siparişinde<br><em>önemli olan ne?</em></h1>
+      <p class="intro-copy">Yemek sipariş uygulamalarını beş kriter üzerinden değerlendiriyoruz. Yanıtlarınız anonim olarak kaydedilir ve araştırma amacıyla kullanılır.</p>
+      <div class="intro-meta"><span>◷ Yaklaşık 5–7 dakika</span><span>♧ Anonim katılım</span></div>
+    </section>
+    <form id="survey-form" class="survey-form">
+      <section class="form-section" aria-labelledby="about-heading">
+        <div class="section-heading"><span class="section-no">01</span><div><h2 id="about-heading">Biraz sizi tanıyalım</h2><p>Yanıtlarınız anketteki değerlendirmeleri anlamlandırmamıza yardımcı olur.</p></div></div>
+        <div class="question"><label class="question-title" for="frequency">Yemek sipariş uygulamalarını ne sıklıkla kullanırsınız?</label><select id="frequency" name="frequency" required><option value="">Bir seçenek belirleyin</option><option>Her gün</option><option>Haftada birkaç kez</option><option>Ayda birkaç kez</option><option>Nadiren</option><option>Hiç kullanmıyorum</option></select></div>
+        <div class="question"><span class="question-title">En sık kullandığınız yemek sipariş uygulaması hangisi?</span><div class="choice-grid" id="app-choices"></div><label class="other-label" id="other-wrap" hidden>Diğer uygulama<input name="app_other" id="app-other" maxlength="80" placeholder="Uygulama adını yazın"></label></div>
+        <div class="two-columns"><div class="question"><label class="question-title" for="age">Yaşınız</label><input id="age" name="age" type="number" min="13" max="110" placeholder="Yaş" required></div><div class="question"><label class="question-title" for="gender">Cinsiyetiniz</label><select id="gender" name="gender" required><option value="">Bir seçenek belirleyin</option><option>Kadın</option><option>Erkek</option><option>Diğer</option><option>Belirtmek istemiyorum</option></select></div></div>
+      </section>
+      <section class="form-section" aria-labelledby="pair-heading"><div class="section-heading"><span class="section-no">02</span><div><h2 id="pair-heading">Kriterleri karşılaştırın</h2><p>Her satırda iki kriterden hangisinin sizin için daha önemli olduğunu seçin. Ortadaki seçenek eşit önemi belirtir.</p></div></div><div id="pairwise-list" class="pairwise-list"></div></section>
+      <section class="form-section" aria-labelledby="rating-heading"><div class="section-heading"><span class="section-no">03</span><div><h2 id="rating-heading">Uygulamaları puanlayın</h2><p>Her uygulamayı her kriter için 1 (çok zayıf) ile 5 (çok iyi) arasında değerlendirin.</p></div></div><div id="ratings-list" class="ratings-list"></div></section>
+      <div class="submit-area"><p>Göndererek yanıtlarınızın anonim olarak araştırmada kullanılmasını kabul etmiş olursunuz.</p><button id="submit-button" type="submit">Yanıtlarımı gönder <span aria-hidden="true">→</span></button><div id="form-message" role="status" aria-live="polite"></div></div>
+    </form>
+    <footer class="page-footer"><span>Yemek sipariş uygulamalarının performans değerlendirmesi</span><span>Araştırma anketi</span></footer>
+  </main>
+</body>
+</html>
