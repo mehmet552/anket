@@ -16,7 +16,7 @@
     <section class="intro">
       <p class="eyebrow">KISA ANKET · 5–7 DAKİKA</p>
       <h1>Yemek siparişinde<br><em>önemli olan ne?</em></h1>
-      <p class="intro-copy">Yemek sipariş uygulamalarını beş kriter üzerinden değerlendiriyoruz. Yanıtlarınız anonim olarak kaydedilir ve araştırma amacıyla kullanılır.</p>
+      <p class="intro-copy">Bu araştırmada yemek sipariş uygulamaları beş kriter üzerinden AHP-TOPSIS yöntemiyle değerlendiriliyor. Yanıtlarınız anonim tutulur ve yalnızca akademik amaçlarla kullanılır.</p>
       <div class="intro-meta"><span>◷ Yaklaşık 5–7 dakika</span><span>♧ Anonim katılım</span></div>
     </section>
     <form id="survey-form" class="survey-form">
@@ -26,9 +26,9 @@
         <div class="question"><span class="question-title">En sık kullandığınız yemek sipariş uygulaması hangisi?</span><div class="choice-grid" id="app-choices"></div><label class="other-label" id="other-wrap" hidden>Diğer uygulama<input name="app_other" id="app-other" maxlength="80" placeholder="Uygulama adını yazın"></label></div>
         <div class="two-columns"><div class="question"><label class="question-title" for="age">Yaşınız</label><input id="age" name="age" type="number" min="13" max="110" placeholder="Yaş" required></div><div class="question"><label class="question-title" for="gender">Cinsiyetiniz</label><select id="gender" name="gender" required><option value="">Bir seçenek belirleyin</option><option>Kadın</option><option>Erkek</option><option>Diğer</option><option>Belirtmek istemiyorum</option></select></div></div>
       </section>
-      <section class="form-section" aria-labelledby="pair-heading"><div class="section-heading"><span class="section-no">02</span><div><h2 id="pair-heading">Kriterleri karşılaştırın</h2><p>Her satırda iki kriterden hangisinin sizin için daha önemli olduğunu seçin. Ortadaki seçenek eşit önemi belirtir.</p></div></div><div id="pairwise-list" class="pairwise-list"></div></section>
-      <section class="form-section" aria-labelledby="rating-heading"><div class="section-heading"><span class="section-no">03</span><div><h2 id="rating-heading">Uygulamaları puanlayın</h2><p>Her uygulamayı her kriter için 1 (çok zayıf) ile 5 (çok iyi) arasında değerlendirin.</p></div></div><div id="ratings-list" class="ratings-list"></div></section>
-      <div class="submit-area"><p>Göndererek yanıtlarınızın anonim olarak araştırmada kullanılmasını kabul etmiş olursunuz.</p><button id="submit-button" type="submit">Yanıtlarımı gönder <span aria-hidden="true">→</span></button><div id="form-message" role="status" aria-live="polite"></div></div>
+      <section class="form-section" aria-labelledby="pair-heading"><div class="section-heading"><span class="section-no">02</span><div><h2 id="pair-heading">AHP · Kriterleri karşılaştırın</h2><p>Her satırda hangi kriterin daha önemli olduğunu ve önem derecesini seçin. 1 eşit; 3 biraz; 5 oldukça; 7 çok; 9 aşırı derecede önemlidir. Ara değerler kullanılmaz.</p></div></div><div class="criterion-definitions" id="criterion-definitions"></div><div id="pairwise-list" class="pairwise-list"></div></section>
+      <section class="form-section" aria-labelledby="rating-heading"><div class="section-heading"><span class="section-no">03</span><div><h2 id="rating-heading">TOPSIS · Uygulamaları puanlayın</h2><p>Her uygulamayı her kriter için 1 (çok düşük / yetersiz) ile 5 (çok yüksek / mükemmel) arasında değerlendirin. 3 orta / yeterli düzeydir.</p></div></div><div class="criterion-definitions" id="rating-definitions"></div><div id="ratings-list" class="ratings-list"></div></section>
+      <div class="submit-area"><p>Yanıtlarınız anonim tutulur ve yalnızca akademik amaçlarla kullanılır.</p><button id="submit-button" type="submit">Yanıtlarımı gönder <span aria-hidden="true">→</span></button><div id="form-message" role="status" aria-live="polite"></div></div>
     </form>
     <footer class="page-footer"><span>Yemek sipariş uygulamalarının performans değerlendirmesi</span><span>Araştırma anketi</span></footer>
   </main>

@@ -1,8 +1,18 @@
 (() => {
   const criteria = ['Teslimat Hızı','Uygulama Kullanım Kolaylığı','Fiyat ve Kampanyalar','Restoran Çeşitliliği','Müşteri Desteği'];
+  const definitions = [
+    'Siparişin tahmini ve gerçek teslimat süresinin kısalığı.',
+    'Arayüzün anlaşılırlığı, sipariş akışının rahatlığı ve gezinme kolaylığı.',
+    'Yemek fiyatlarının rekabetçiliği, indirim ve kampanya sıklığı, teslimat ücretlerinin uygunluğu.',
+    'Farklı mutfak türleri ve restoran seçeneklerinin zenginliği.',
+    'Sorun çözme hızı ve iletişim kanallarının yeterliliği.'
+  ];
   const apps = ['Yemeksepeti','Getir','Trendyol Go (Uber Eats)','Migros Yemek','Fuudy'];
   const pairs = [];
   for(let i=0;i<criteria.length;i++) for(let j=i+1;j<criteria.length;j++) pairs.push({id:`p${i+1}_${j+1}`,left:criteria[i],right:criteria[j]});
+  const definitionMarkup=criteria.map((criterion,i)=>`<p><strong>K${i+1} — ${escapeHtml(criterion)}:</strong> ${escapeHtml(definitions[i])}</p>`).join('');
+  document.querySelector('#criterion-definitions').innerHTML=definitionMarkup;
+  document.querySelector('#rating-definitions').innerHTML=definitionMarkup;
   const choices=document.querySelector('#app-choices');
   apps.concat(['Diğer']).forEach((name,i)=>{const value=name==='Diğer'?'Diğer':name;const id=`app-${i}`;choices.insertAdjacentHTML('beforeend',`<div class="choice-card"><input type="radio" name="favorite_app" id="${id}" value="${escapeHtml(value)}" required><label for="${id}">${escapeHtml(name)}</label></div>`)});
   document.querySelectorAll('input[name="favorite_app"]').forEach(el=>el.addEventListener('change',()=>{const other=el.value==='Diğer'&&el.checked;document.querySelector('#other-wrap').hidden=!other;document.querySelector('#app-other').required=other}));
