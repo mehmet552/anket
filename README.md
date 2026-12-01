@@ -20,6 +20,8 @@ PDF'deki soruların web anketi uyarlaması. Site GitHub Pages'te yayınlanır; k
 
 Yayınlanan adreste anket ana sayfadır; `/admin.html` yönetici sayfasıdır. Katılımcı yanıtları yönetici ekranında listelenir, CSV olarak indirilebilir (Excel ve Google Sheets ile uyumlu) ve tek tek düzenlenebilir. Yönetici erişimini geri almak için ilgili kullanıcıdan `app_metadata.role` değerini kaldırın.
 
+Yönetim ekranındaki **Hesapla ve dosyaları hazırla** düğmesi tamamlanan yanıt sayısını gösterir, grup AHP kriter ağırlıklarını (ikili karşılaştırmaların geometrik ortalaması ve geometrik satır ortalaması), AHP tutarlılık oranını ve ortalama TOPSIS karar matrisi üzerinden uygulama sıralamasını üretir. Excel dosyası ham yanıtlar, AHP ve TOPSIS sayfalarıyla indirilir. PDF raporu yazdırma penceresinde açılır; hedef olarak **PDF olarak kaydet** seçin. Excel kütüphanesi yüklenemezse Excel uyumlu `.xls` çıktısı kullanılır.
+
 ## Güvenlik notu
 
 Anon anahtarın tarayıcıda bulunması normaldir. Veritabanı RLS kuralları herkese yalnızca yanıt ekleme izni verir; listeleme ve düzenleme sadece yönetici rolü taşıyan kimlik doğrulanmış kullanıcıya açıktır. Supabase Auth ve tablo izinlerini kapatmayın. Anket yanıtları yaş ve cinsiyet alanlarını içerebilir; araştırma sahibinin veri saklama ve bilgilendirme yükümlülükleri vardır.

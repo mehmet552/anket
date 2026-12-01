@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f7f7f2">
-  <title>Yönetim | Anket</title><link rel="stylesheet" href="styles.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script defer src="admin.js"></script>
+  <title>Yönetim | Anket</title><link rel="stylesheet" href="styles.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="config.js"></script><script defer src="admin.js"></script>
 </head>
 <body class="admin-body">
   <header class="topbar"><a class="brand" href="./"><span class="brand-mark">Y</span><span>Yemeğin<br>kararını ver.</span></a><a class="admin-link" href="./">Ankete dön <span aria-hidden="true">↗</span></a></header>
@@ -10,8 +10,9 @@
     <section id="login-panel" class="login-panel"><p class="eyebrow">ÖZEL ALAN</p><h1>Yönetici<br><em>girişi</em></h1><p class="muted">Anket yanıtlarını görüntülemek ve yönetmek için yetkili hesabınızla giriş yapın.</p><form id="login-form"><label class="field-label" for="email">E-posta</label><input id="email" type="email" autocomplete="username" required><label class="field-label" for="password">Şifre</label><input id="password" type="password" autocomplete="current-password" required><button class="primary-button" type="submit">Giriş yap <span>→</span></button><div id="login-message" role="status" aria-live="polite"></div></form></section>
     <section id="dashboard" hidden>
       <div class="dashboard-head"><div><p class="eyebrow">ANKET YÖNETİMİ</p><h1>Yanıtlar <em>ve sonuçlar</em></h1><p class="muted">Yanıtları inceleyin, düzenleyin veya tablo dosyası olarak dışa aktarın.</p></div><button id="signout" class="secondary-button">Oturumu kapat</button></div>
-      <div class="dashboard-toolbar"><div class="stat-card"><span>Toplam yanıt</span><strong id="response-count">0</strong></div><div class="toolbar-actions"><button id="refresh" class="secondary-button">↻ Yenile</button><button id="export-csv" class="primary-button">CSV dışa aktar <span>↓</span></button></div></div>
-      <p class="export-hint">CSV dosyası Excel’de açılır ve Google Sheets’e aktarılabilir. Bir yanıtı değiştirmek için tablodaki “Düzenle” düğmesini kullanın.</p>
+      <div class="dashboard-toolbar"><div class="stat-card"><span>Tamamlanan katılımcı</span><strong id="response-count">0</strong></div><div class="toolbar-actions"><button id="refresh" class="secondary-button">↻ Yenile</button><button id="calculate" class="primary-button">Hesapla ve dosyaları hazırla <span>→</span></button><button id="export-csv" class="secondary-button">Yanıtları CSV indir</button></div></div>
+      <p class="export-hint">Hesapla; AHP kriter ağırlıklarını ve tutarlılığı, TOPSIS uygulama sıralamasını üretir. Excel çalışma kitabını indirir ve PDF raporunu yazdırma penceresinde açar.</p>
+      <section id="analysis-results" class="analysis-results" hidden aria-live="polite"></section>
       <div id="admin-message" role="status" aria-live="polite"></div>
       <div class="table-wrap"><table id="responses-table"><thead><tr><th>Tarih</th><th>Sıklık</th><th>Uygulama</th><th>Yaş</th><th>Cinsiyet</th><th>Kriter karşılaştırmaları</th><th>Uygulama puanları</th><th></th></tr></thead><tbody></tbody></table></div>
       <div id="empty-state" class="empty-state" hidden>Henüz yanıt yok. Anket yanıtları geldikçe burada görünür.</div>
